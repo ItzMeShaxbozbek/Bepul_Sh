@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <link rel="stylesheet" href="css/style.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bepul Darsliklar</title>
+</head>
+<link rel="stylesheet" href="css/style.css">
+<body>
+
+<header>
+    <h1>Bepul Darsliklar 📚</h1>
+    <p>O‘quvchilar uchun bepul ta’lim resurslari</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Matematika</h2>
+        <p>Formulalar va misollar</p>
+        <a href="matematika.html">Ko‘rish</a>
+    </div>
+
+    <div class="card">
+        <h2>Ingliz tili</h2>
+        <p>So‘zlar va grammatika</p>
+        <a href="ingliz.html">Ko‘rish</a>
+    </div>
+
+    <div class="card">
+        <h2>Tarix</h2>
+        <p>Qisqa konspektlar</p>
+        <a href="tarix.html">Ko‘rish</a>
+    </div>
+
+</div>
+
+</body>
+<script>
+function searchFunction() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let cards = document.getElementsByClassName("card");
+
+    for(let i = 0; i < cards.length; i++) {
+        let text = cards[i].innerText.toLowerCase();
+        if(text.includes(input)) {
+            cards[i].style.display = "block";
+        } else {
+            cards[i].style.display = "none";
+        }
+    }
+}
+</script>
+
+</html>
+<input type="text" id="search" placeholder="Fan qidirish..." onkeyup="searchFunction()">
